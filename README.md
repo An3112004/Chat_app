@@ -1,7 +1,7 @@
-💬 Real-time Chat API (Spring Boot & WebSocket)
-- Dự án Backend cung cấp hệ thống API và WebSockets cho ứng dụng nhắn tin theo thời gian thực (tương tự Zalo, Messenger). Hỗ trợ chat 1-1, chat nhóm, đính kèm file, và theo dõi trạng thái hoạt động (Online/Offline) với độ trễ tính bằng mili-giây.
+# **💬 Real-time Chat API (Spring Boot & WebSocket)**
+- ### Dự án Backend cung cấp hệ thống API và WebSockets cho ứng dụng nhắn tin theo thời gian thực (tương tự Zalo, Messenger). Hỗ trợ chat 1-1, chat nhóm, đính kèm file, và theo dõi trạng thái hoạt động (Online/Offline) với độ trễ tính bằng mili-giây.
 
-🚀 1. Công nghệ sử dụng (Tech Stack)
+### **_🚀 1. Công nghệ sử dụng (Tech Stack)_**
 - Ngôn ngữ & Framework: Java 17+, Spring Boot 3.x
 - Bảo mật: Spring Security 6, OAuth2 Resource Server, JWT (JSON Web Token) HMAC-SHA512.
 - Real-time Communication: Spring WebSocket, STOMP Protocol.
@@ -9,7 +9,7 @@
 - Bộ nhớ đệm & Phiên (Cache & Session): Redis, Lettuce.
 - Công cụ hỗ trợ: Lombok, Jackson (Custom JSON Formatter cho Database).
 
-🗄️ 2. Cấu trúc Cơ sở dữ liệu (Database Schema)
+### **_🗄️ 2. Cấu trúc Cơ sở dữ liệu (Database Schema)_**
 - Hệ thống được thiết kế tối ưu hóa số lượng bảng bằng cách sử dụng cột JSON cho dữ liệu linh hoạt, bao gồm 2 nhóm chính:
 - Nhóm Quản lý Người dùng (Identity)
   - users: Lưu thông tin tài khoản (id, email, password, username).
@@ -22,7 +22,8 @@
   
 Điểm nhấn: Các file đính kèm (Hình ảnh, Video) được lưu thẳng vào cột media_files dưới định dạng JSON để tránh phải Join thêm bảng khi truy vấn.
 
-⚙️ 3. Luồng hoạt động cốt lõi (Core Workflows)
+### **_⚙️ 3. Luồng hoạt động cốt lõi (Core Workflows)_**
+
 Luồng 1: Xác thực & Kết nối WebSocket (Handshake & Auth)
 - Vì WebSocket không dùng HTTP Filter, bảo mật được xử lý qua Interceptor:
 - Client gọi API Login (HTTP) -> Nhận JWT Token.
@@ -42,7 +43,7 @@ Luồng 3: Trạng thái Online / Offline (User Presence) bằng Redis
 - Khi Client đóng tab/ngắt mạng -> SessionDisconnectEvent kích hoạt -> Rút sessionId khỏi Set.
 - Nếu Set rỗng (Không còn thiết bị nào kết nối) -> Chốt thời gian Instant.now() và lưu vào biến Presence trên Redis. Trạng thái: Hoạt động X phút trước.
 
-🛠️ 4. Hướng dẫn Cài đặt & Khởi chạy (Dành cho Developer)
+### **_🛠️ 4. Hướng dẫn Cài đặt & Khởi chạy (Dành cho Developer)_**
 
 Yêu cầu môi trường (Prerequisites) : 
 - Java JDK 17 hoặc mới hơn.
@@ -82,7 +83,7 @@ name: CHAT-APPLICATION
         mvn clean install
         mvn spring-boot:run
 - 
-🔌 5. Hướng dẫn tích hợp cho Frontend (Tài liệu API & Socket)
+### _**🔌 5. Hướng dẫn tích hợp cho Frontend (Tài liệu API & Socket)**_
 
 (Đoạn này cực kỳ quan trọng để Frontend team biết cách kết nối với code của bạn)
 
